@@ -12,11 +12,11 @@
             <span class="brand__name">Tech Services</span>
         </a>
 
-        <button class="tenant-switcher" type="button" aria-label="Empresa ativa: Alfa Climatização">
-            <span class="tenant-switcher__avatar" aria-hidden="true">A</span>
+        <button class="tenant-switcher" type="button" aria-label="Empresa ativa: {{ auth()->user()->tenant->name }}">
+            <span class="tenant-switcher__avatar" aria-hidden="true">{{ mb_strtoupper(mb_substr(auth()->user()->tenant->name, 0, 1)) }}</span>
             <span class="tenant-switcher__copy">
                 <span class="tenant-switcher__caption">Empresa ativa</span>
-                <span class="tenant-switcher__name">Alfa Climatização</span>
+                <span class="tenant-switcher__name">{{ auth()->user()->tenant->name }}</span>
             </span>
             <svg class="tenant-switcher__chevron" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="m6 8 4 4 4-4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
         </button>
@@ -29,12 +29,12 @@
             </a>
 
             <p class="sidebar__section-label">Relacionamento</p>
-            <span class="nav-item nav-item--unavailable" aria-disabled="true"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M20 11.5a7.5 7.5 0 0 1-7.5 7.5H6l-2.5 2v-5.3A7.5 7.5 0 1 1 20 11.5Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg><span>CRM</span></span>
-            <span class="nav-item nav-item--unavailable" aria-disabled="true"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 7.5h16M6.5 4v3.5M17.5 4v3.5M5 5h14a1 1 0 0 1 1 1v14H4V6a1 1 0 0 1 1-1Z" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/><path d="M8 11h3v3H8z" stroke="currentColor" stroke-width="1.5"/></svg><span>Comercial</span></span>
+            <a class="nav-item" href="{{ route('crm.customers.index') }}" @if (request()->routeIs('crm.*')) aria-current="page" @endif><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M20 11.5a7.5 7.5 0 0 1-7.5 7.5H6l-2.5 2v-5.3A7.5 7.5 0 1 1 20 11.5Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg><span>CRM</span></a>
+            <a class="nav-item" href="{{ route('commercial.index') }}" @if (request()->routeIs('commercial.*')) aria-current="page" @endif><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 7.5h16M6.5 4v3.5M17.5 4v3.5M5 5h14a1 1 0 0 1 1 1v14H4V6a1 1 0 0 1 1-1Z" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/><path d="M8 11h3v3H8z" stroke="currentColor" stroke-width="1.5"/></svg><span>Comercial</span></a>
 
             <p class="sidebar__section-label">Operação</p>
-            <span class="nav-item nav-item--unavailable" aria-disabled="true"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 19.5h16M6 16l3.5-4 3 2 5.5-7" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/><circle cx="6" cy="16" r="1" fill="currentColor"/><circle cx="9.5" cy="12" r="1" fill="currentColor"/><circle cx="12.5" cy="14" r="1" fill="currentColor"/><circle cx="18" cy="7" r="1" fill="currentColor"/></svg><span>Operações</span></span>
-            <span class="nav-item nav-item--unavailable" aria-disabled="true"><svg viewBox="0 0 24 24" fill="none"><path d="M3.5 7.5h17v12h-17zM7 7.5V5h10v2.5M8 12h8" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Serviços</span></span>
+            <a class="nav-item" href="{{ route('operations.index') }}" @if (request()->routeIs('operations.*')) aria-current="page" @endif><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 19.5h16M6 16l3.5-4 3 2 5.5-7" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/><circle cx="6" cy="16" r="1" fill="currentColor"/><circle cx="9.5" cy="12" r="1" fill="currentColor"/><circle cx="12.5" cy="14" r="1" fill="currentColor"/><circle cx="18" cy="7" r="1" fill="currentColor"/></svg><span>Operações</span></a>
+            <a class="nav-item" href="{{ route('services.index') }}" @if (request()->routeIs('services.*')) aria-current="page" @endif><svg viewBox="0 0 24 24" fill="none"><path d="M3.5 7.5h17v12h-17zM7 7.5V5h10v2.5M8 12h8" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Serviços</span></a>
             <a class="nav-item" href="{{ route('helpdesk.index') }}"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5v-15Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M4 18a2 2 0 0 1 2-2h14" stroke="currentColor" stroke-width="1.7"/></svg><span>HelpDesk</span></a>
 
             <p class="sidebar__section-label">Financeiro</p>
@@ -47,9 +47,9 @@
         </nav>
 
         <div class="sidebar__footer">
-            <span class="user-avatar" aria-hidden="true">MR</span>
-            <span class="user-copy"><strong>Marina Ribeiro</strong><span>Administradora</span></span>
-            <button class="icon-button user-menu-button" type="button" aria-label="Opções da conta de Marina Ribeiro" disabled>
+            <span class="user-avatar" aria-hidden="true">{{ mb_strtoupper(mb_substr(auth()->user()->name, 0, 1)) }}</span>
+            <span class="user-copy"><strong>{{ auth()->user()->name }}</strong><span>{{ auth()->user()->tenant->name }}</span></span>
+            <button class="icon-button user-menu-button" type="button" aria-label="Opções da conta de {{ auth()->user()->name }}" disabled>
                 <svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><circle cx="4" cy="10" r="1" fill="currentColor"/><circle cx="10" cy="10" r="1" fill="currentColor"/><circle cx="16" cy="10" r="1" fill="currentColor"/></svg>
             </button>
         </div>
@@ -84,15 +84,22 @@
                     <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M18 9a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9ZM10 21h4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
                     <span class="notification-button__count" aria-hidden="true">3</span>
                 </button>
+                <form method="post" action="{{ route('logout') }}">
+                    @csrf
+                    <button class="button button--secondary topbar__logout" type="submit" aria-label="Sair da conta">
+                        <svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M8 3.5H4.5v13H8M11.5 6.5 15 10l-3.5 3.5M7 10h8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                        <span>Sair</span>
+                    </button>
+                </form>
             </div>
         </header>
 
         <div class="page-content">
             <section class="page-heading" aria-labelledby="page-title">
                 <div>
-                    <div class="page-heading__eyebrow"><span class="environment-dot" aria-hidden="true"></span>Alfa Climatização</div>
+                    <div class="page-heading__eyebrow"><span class="environment-dot" aria-hidden="true"></span>{{ auth()->user()->tenant->name }} · Dados demonstrativos</div>
                     <h1 id="page-title">Painel operacional</h1>
-                    <p>Chamados, ordens de serviço e financeiro de <strong>Alfa Climatização</strong> em um só lugar.</p>
+                    <p>Chamados, ordens de serviço e financeiro de <strong>{{ auth()->user()->tenant->name }}</strong> em um só lugar.</p>
                 </div>
                 <div class="page-heading__actions">
                     <button class="button button--secondary period-button" type="button" disabled>
@@ -241,10 +248,10 @@
             <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5v-15Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M4 18a2 2 0 0 1 2-2h14" stroke="currentColor" stroke-width="1.7"/></svg>
             <span>Chamados</span>
         </a>
-        <span class="mobile-nav__item">
+        <a class="mobile-nav__item" href="{{ route('operations.index') }}">
             <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2" stroke="currentColor" stroke-width="1.7"/><path d="M9 7h6M9 11h6M9 15h4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
-            <span>OS</span>
-        </span>
+            <span>Operações</span>
+        </a>
         <span class="mobile-nav__item">
             <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3v18M16.5 7.5c-.8-1.4-2.3-2-4.3-2-2.4 0-4.2 1.2-4.2 3.1 0 4.4 8.8 2 8.8 6.8 0 2-1.9 3.6-4.8 3.6-2.2 0-4-.8-5-2.3" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
             <span>Financeiro</span>

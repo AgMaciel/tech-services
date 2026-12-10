@@ -5,6 +5,7 @@ namespace App\Http\Controllers\Auth;
 use App\Http\Controllers\Controller;
 use App\Models\Tenant;
 use App\Models\User;
+use App\Services\Services\DefaultServiceCatalog;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
@@ -33,11 +34,15 @@ class RegisteredUserController extends Controller
                 'name' => $validated['tenant_name'],
             ]);
 
-            return $tenant->users()->create([
+            $user = $tenant->users()->create([
                 'name' => $validated['name'],
                 'email' => $validated['email'],
                 'password' => $validated['password'],
             ]);
+
+            app(DefaultServiceCatalog::class)->seedForTenant($tenant);
+
+            return $user;
         });
 
         Auth::login($user);

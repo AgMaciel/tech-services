@@ -29,6 +29,19 @@ os drivers de sessao, cache e fila funcionam sem servicos externos. Os comandos
 `npm` devem ser executados dentro de `tech-services`, onde esta o `package.json`;
 na pasta pai do workspace eles terminam com erro `ENOENT`.
 
+## Banco de dados e integração futura
+
+Durante a implementação dos módulos, o ambiente local deve permanecer no SQLite
+(`DB_CONNECTION=sqlite`). A integração com Supabase/PostgreSQL será feita somente
+depois que os processos de todos os módulos do menu estiverem concluídos e
+validados. Até lá, não configure credenciais do Supabase nem execute
+`scripts\migrate-supabase.ps1`.
+
+As migrations Laravel continuam sendo a fonte do schema e são aplicadas no banco
+local durante o desenvolvimento. A integração futura revisará e aplicará as
+migrations no Supabase em uma etapa separada; nunca use `migrate:fresh` em um
+banco com dados.
+
 ## Iniciar a aplicacao
 
 No PowerShell, a partir de `C:\projetos\nano`:

@@ -59,4 +59,14 @@ class User extends Authenticatable
     {
         return $this->hasMany(Ticket::class, 'created_by');
     }
+
+    public function assignedServiceOrders(): HasMany
+    {
+        return $this->hasMany(ServiceOrder::class, 'assigned_to');
+    }
+
+    public function createdServiceOrders(): HasMany
+    {
+        return $this->hasMany(ServiceOrder::class, 'created_by');
+    }
 }

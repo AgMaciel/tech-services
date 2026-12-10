@@ -50,6 +50,8 @@ class Ticket extends Model
     ];
 
     protected $fillable = [
+        'tenant_id',
+        'customer_id',
         'subject',
         'type',
         'severity',
@@ -68,6 +70,11 @@ class Ticket extends Model
     public function creator(): BelongsTo
     {
         return $this->belongsTo(User::class, 'created_by');
+    }
+
+    public function customer(): BelongsTo
+    {
+        return $this->belongsTo(\App\Models\CRM\Customer::class, 'customer_id');
     }
 
     public function getReferenceAttribute(): string

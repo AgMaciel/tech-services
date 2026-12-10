@@ -25,4 +25,19 @@ class Tenant extends Model
     {
         return $this->hasMany(Ticket::class);
     }
+
+    public function serviceCatalog(): HasMany
+    {
+        return $this->hasMany(ServiceCatalog::class);
+    }
+
+    public function serviceOrders(): HasMany
+    {
+        return $this->hasMany(ServiceOrder::class);
+    }
+
+    public function crmCustomers(): HasMany
+    {
+        return $this->hasMany(\App\Models\CRM\Customer::class, 'tenant_id');
+    }
 }
